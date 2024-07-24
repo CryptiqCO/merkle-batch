@@ -33,9 +33,10 @@ func Reduce(leaves [][32]byte) ([32]byte, error) {
 	}
 	layer := append([][32]byte(nil), leaves...)
 	for len(layer) > 1 {
-		if len(layer)%2 != 0 {
-			layer = append(layer, layer[len(layer)-1])
-		}
+	if len(layer)%2 != 0 {
+		// Duplicate the trailing leaf when odd counts mimic classic Merkle padding.
+		layer = append(layer, layer[len(layer)-1])
+	}
 		next := make([][32]byte, len(layer)/2)
 		for i := 0; i < len(layer); i += 2 {
 			next[i/2] = combine(layer[i], layer[i+1])
