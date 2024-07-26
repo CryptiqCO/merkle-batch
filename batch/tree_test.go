@@ -45,3 +45,16 @@ func TestFailsOnEmpty(t *testing.T) {
 		t.Fatal("expected error")
 	}
 }
+
+func BenchmarkReduceSmall(b *testing.B) {
+	leaves := make([][32]byte, 128)
+	for i := range leaves {
+		leaves[i][0] = byte(i)
+	}
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		if _, err := batch.Reduce(leaves); err != nil {
+			b.Fatal(err)
+		}
+	}
+}
